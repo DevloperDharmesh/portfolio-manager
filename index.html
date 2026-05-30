@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Finance Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="dashboard-app">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">TF</div>
+        <div>
+          <span class="brand-label">Trading Finance</span>
+          <h2>Manager</h2>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#analytics" class="nav-link">Analytics</a>
+        <a href="#ledger" class="nav-link">Ledger</a>
+        <a href="#tradeEntry" class="nav-link">Trade Entry</a>
+        <a href="#settings" class="nav-link">Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Local storage analytics, export tools, and responsive dashboard layout.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow">Trading Dashboard</p>
+          <h1>Portfolio Snapshot</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+          <button id="openSettingsBtn" class="secondary-btn">Settings</button>
+          <button id="clearStorageBtn" class="secondary-btn">Reset Data</button>
+        </div>
+      </header>
+
+      <section id="overview" class="dashboard-cards">
+        <article class="card metric-card">
+          <span class="metric-label">Total Balance</span>
+          <h2 id="totalBalance">$0.00</h2>
+          <p class="metric-note">Current account value across all positions.</p>
+        </article>
+        <article class="card metric-card">
+          <span class="metric-label">Total P/L</span>
+          <h2 id="totalProfit">$0.00</h2>
+          <p class="metric-note">Realized and unrealized performance combined.</p>
+        </article>
+        <article class="card metric-card">
+          <span class="metric-label">Open Positions</span>
+          <h2 id="positionCount">0</h2>
+          <p class="metric-note">Number of trades currently tracked.</p>
+        </article>
+        <article class="card metric-card">
+          <span class="metric-label">Export Ready</span>
+          <h2>Yes</h2>
+          <p class="metric-note">Download trade reports instantly.</p>
+        </article>
+      </section>
+
+        <section id="filterSection" class="card filter-card">
+        <div class="card-header">
+          <div>
+            <h2>Trade Filters</h2>
+            <p>Refine your ledger view by symbol, type, or date range.</p>
+          </div>
+          <div class="action-group">
+            <button id="applyFilterBtn" class="secondary-btn">Apply</button>
+            <button id="resetFilterBtn" class="secondary-btn">Reset</button>
+          </div>
+        </div>
+          <div class="filter-quick">
+            <button id="filterToday" class="secondary-btn">Today</button>
+            <button id="filterWeekly" class="secondary-btn">Weekly</button>
+            <button id="filterMonthly" class="secondary-btn">Monthly</button>
+            <button id="filterYearly" class="secondary-btn">Yearly</button>
+            <button id="filterCustom" class="secondary-btn">Custom</button>
+          </div>
+
+        <form class="filter-form" id="filterForm">
+          <div class="filter-field">
+            <label for="filterSymbol">Symbol</label>
+            <input id="filterSymbol" type="text" placeholder="AAPL" />
+          </div>
+          <div class="filter-field">
+            <label for="filterType">Trade Type</label>
+            <select id="filterType">
+              <option value="">Any</option>
+              <option value="Buy">Buy</option>
+              <option value="Sell">Sell</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filterFrom">From</label>
+            <input id="filterFrom" type="date" />
+          </div>
+          <div class="filter-field">
+            <label for="filterTo">To</label>
+            <input id="filterTo" type="date" />
+          </div>
+          <div class="filter-field">
+            <label for="filterMin">Min Value</label>
+            <input id="filterMin" type="number" placeholder="0" />
+          </div>
+          <div class="filter-field">
+            <label for="filterMax">Max Value</label>
+            <input id="filterMax" type="number" placeholder="0" />
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace-grid">
+        <section id="analytics" class="card analytics-panel">
+          <div class="card-header">
+            <div>
+              <h2>Analytics Overview</h2>
+              <p>Charts and performance summary (dynamic).</p>
+            </div>
+            <button id="downloadReportBtn" class="secondary-btn">Export XLSX</button>
+            <button id="exportCsvBtn" class="secondary-btn">Export CSV</button>
+            <button id="printReportBtn" class="secondary-btn">Print Report</button>
+          </div>
+
+          <div class="analytics-cards">
+            <div class="card stat-card">
+              <span>Total Profit</span>
+              <strong id="cardTotalProfit">$0.00</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Total Loss</span>
+              <strong id="cardTotalLoss">$0.00</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Net P&L</span>
+              <strong id="cardNetPnl">$0.00</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Win Rate</span>
+              <strong id="cardWinRate">0%</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Loss Rate</span>
+              <strong id="cardLossRate">0%</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Best Trade</span>
+              <strong id="cardBestTrade">-</strong>
+            </div>
+            <div class="card stat-card">
+              <span>Worst Trade</span>
+              <strong id="cardWorstTrade">-</strong>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card"><canvas id="chartDaily"></canvas></div>
+            <div class="chart-card"><canvas id="chartWeekly"></canvas></div>
+            <div class="chart-card"><canvas id="chartMonthly"></canvas></div>
+            <div class="chart-card"><canvas id="chartPnlPie"></canvas></div>
+            <div class="chart-card" style="grid-column: span 2;"><canvas id="chartSegment"></canvas></div>
+          </div>
+        </section>
+
+        <section id="ledger" class="card ledger-panel">
+          <div class="card-header">
+            <div>
+              <h2>Trading Ledger</h2>
+              <p>Search, sort, and manage all your trades.</p>
+            </div>
+            <div class="action-group">
+              <button id="exportXlsxBtn" class="secondary-btn">Export XLSX</button>
+              <button id="scrollToFormBtn" class="secondary-btn">New Trade</button>
+            </div>
+          </div>
+
+          <div class="ledger-header">
+            <div class="table-controls">
+              <input id="tradeSearch" type="search" placeholder="Search trades by symbol, note, ID, date..." />
+              <div class="sort-group">
+                <button id="sortDateBtn" class="sort-btn" data-field="tradeDate" data-direction="desc">Sort by Date ↓</button>
+                <button id="sortPnlBtn" class="sort-btn" data-field="netProfitLoss" data-direction="desc">Sort by P/L ↓</button>
+              </div>
+            </div>
+            <div class="ledger-summary">
+              <div>
+                <strong id="displayCount">0</strong>
+                <span>Trades</span>
+              </div>
+              <div>
+                <strong id="summaryCharges">$0.00</strong>
+                <span>Total Charges</span>
+              </div>
+              <div>
+                <strong id="summaryPnl">$0.00</strong>
+                <span>Net P/L</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trade ID</th>
+                  <th>Date</th>
+                  <th>Stock</th>
+                  <th>Segment</th>
+                  <th>Quantity</th>
+                  <th>Buy Price</th>
+                  <th>Sell Price</th>
+                  <th>Charges</th>
+                  <th>Net P/L</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tradeTableBody">
+                <tr>
+                  <td colspan="11" class="empty-state">No trades added yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="paginationControls" class="pagination"></div>
+        </section>
+      </section>
+
+      <section id="tradeEntry" class="card form-panel">
+        <div class="card-header">
+          <div>
+            <h2>Trade Entry</h2>
+            <p>Add new trades with quantity, price, and notes.</p>
+          </div>
+          <span class="badge">Live mode</span>
+        </div>
+
+        <form id="tradeForm" class="trade-form">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Trade Date</span>
+              <input type="date" id="tradeDate" required />
+            </label>
+            <label class="form-field">
+              <span>Symbol</span>
+              <input type="text" id="tradeSymbol" placeholder="AAPL" required />
+            </label>
+            <label class="form-field">
+              <span>Trade Type</span>
+              <select id="tradeType" required>
+                <option value="Buy">Buy</option>
+                <option value="Sell">Sell</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Segment</span>
+              <select id="tradeSessionType" required>
+                <option value="Delivery">Delivery</option>
+                <option value="Intraday">Intraday</option>
+                <option value="Options">Options</option>
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Quantity</span>
+              <input type="number" id="tradeQuantity" min="1" step="1" value="1" required />
+            </label>
+            <label class="form-field">
+              <span>Buy Price</span>
+              <input type="number" id="tradeBuyPrice" min="0.01" step="0.01" value="0.00" required />
+            </label>
+            <label class="form-field">
+              <span>Sell Price</span>
+              <input type="number" id="tradeSellPrice" min="0.00" step="0.01" value="0.00" />
+            </label>
+            <label class="form-field">
+              <span>Notes</span>
+              <input type="text" id="tradeNotes" placeholder="Optional notes" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="tradeSubmitBtn">Save Trade</button>
+            <button type="button" class="secondary-btn" id="clearTradeBtn">Clear Fields</button>
+            <button type="button" class="secondary-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="settings" class="card settings-panel">
+        <div class="card-header">
+          <div>
+            <h2>Quick Settings</h2>
+            <p>Configure dashboard appearance and data preferences.</p>
+          </div>
+          <button id="openSettingsBtnSecondary" class="secondary-btn">Open Modal</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3>Theme Mode</h3>
+            <p>Switch between dark and light dashboards.</p>
+          </div>
+          <div class="setting-card">
+            <h3>Local Storage</h3>
+            <p>Your trade history is saved locally by default.</p>
+          </div>
+          <div class="setting-card">
+            <h3>Export Tools</h3>
+            <p>Download trade reports directly from the dashboard.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="card tools-panel">
+        <div class="card-header">
+          <div>
+            <h2>Advanced Trading Tools</h2>
+            <p>Risk calculators, journal, watchlist and brokerage comparison.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <nav class="tools-tabs" role="tablist">
+            <button class="tool-tab active" data-tool="risk">Risk/Reward</button>
+            <button class="tool-tab" data-tool="position">Position Size</button>
+            <button class="tool-tab" data-tool="brokerage">Brokerage Compare</button>
+            <button class="tool-tab" data-tool="journal">Trade Journal</button>
+            <button class="tool-tab" data-tool="watchlist">Watchlist</button>
+          </nav>
+
+          <div class="tools-content">
+            <div class="tool-panel" data-panel="risk">
+              <form id="riskForm" class="tool-form">
+                <label><span>Entry Price</span><input id="rrEntry" type="number" step="0.01"/></label>
+                <label><span>Stop Loss</span><input id="rrStop" type="number" step="0.01"/></label>
+                <label><span>Target Price</span><input id="rrTarget" type="number" step="0.01"/></label>
+                <label><span>Quantity</span><input id="rrQty" type="number" step="1"/></label>
+                <div class="tool-actions"><button id="calcRrBtn" class="primary-btn">Calculate</button></div>
+                <div id="rrResult" class="tool-result"></div>
+              </form>
+            </div>
+
+            <div class="tool-panel hidden" data-panel="position">
+              <form id="positionForm" class="tool-form">
+                <label><span>Account Balance</span><input id="psBalance" type="number" step="0.01"/></label>
+                <label><span>Risk % per trade</span><input id="psRiskPct" type="number" step="0.01"/></label>
+                <label><span>Entry Price</span><input id="psEntry" type="number" step="0.01"/></label>
+                <label><span>Stop Loss</span><input id="psStop" type="number" step="0.01"/></label>
+                <div class="tool-actions"><button id="calcPsBtn" class="primary-btn">Calculate Position Size</button></div>
+                <div id="psResult" class="tool-result"></div>
+              </form>
+            </div>
+
+            <div class="tool-panel hidden" data-panel="brokerage">
+              <div id="brokerageCompare" class="tool-panel-inner">
+                <p>Enter broker fee percentages and compare charges for a sample trade value.</p>
+                <label><span>Trade Value</span><input id="bcTradeValue" type="number" step="0.01" value="1000"/></label>
+                <div class="broker-inputs">
+                  <label><span>Broker A %</span><input id="bcA" type="number" step="0.01" value="0.03"/></label>
+                  <label><span>Broker B %</span><input id="bcB" type="number" step="0.01" value="0.05"/></label>
+                  <label><span>Broker C %</span><input id="bcC" type="number" step="0.01" value="0.02"/></label>
+                </div>
+                <div class="tool-actions"><button id="calcBcBtn" class="primary-btn">Compare</button></div>
+                <div id="bcResult" class="tool-result"></div>
+              </div>
+            </div>
+
+            <div class="tool-panel hidden" data-panel="journal">
+              <div class="journal-controls">
+                <input id="journalNoteInput" placeholder="Write a trade note..."/>
+                <button id="addJournalBtn" class="primary-btn">Add Note</button>
+              </div>
+              <ul id="journalList" class="journal-list"></ul>
+            </div>
+
+            <div class="tool-panel hidden" data-panel="watchlist">
+              <div class="watchlist-controls">
+                <input id="watchSymbolInput" placeholder="Ticker symbol"/>
+                <button id="addWatchBtn" class="primary-btn">Add</button>
+              </div>
+              <ul id="watchlist" class="watchlist-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Trading Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="settingsForm" class="settings-form">
+          <div class="settings-grid modal-settings-grid">
+            <div class="settings-field">
+              <label for="brokerageRate">Brokerage %</label>
+              <input id="brokerageRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="sttRate">STT %</label>
+              <input id="sttRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="gstRate">GST %</label>
+              <input id="gstRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="exchangeChargeRate">Exchange Charges %</label>
+              <input id="exchangeChargeRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="stampDutyRate">Stamp Duty %</label>
+              <input id="stampDutyRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="slippageRate">Slippage %</label>
+              <input id="slippageRate" type="number" min="0" step="0.01" />
+            </div>
+            <div class="settings-field">
+              <label for="currencySymbol">Currency Symbol</label>
+              <input id="currencySymbol" type="text" maxlength="3" />
+            </div>
+            <div class="settings-field">
+              <label for="decimalPrecision">Decimal Precision</label>
+              <input id="decimalPrecision" type="number" min="0" max="6" step="1" />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer settings-actions">
+        <button id="resetSettingsBtn" type="button" class="secondary-btn">Reset Settings</button>
+        <div>
+          <button id="closeSettingsBtnAction" type="button" class="secondary-btn">Cancel</button>
+          <button id="saveSettingsBtn" type="button" class="primary-btn">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
